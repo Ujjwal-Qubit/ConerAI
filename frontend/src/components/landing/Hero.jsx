@@ -56,13 +56,32 @@ const Hero = () => {
                         transition={{ duration: 0.8, delay: 0.4 }}
                         className="w-full max-w-xl mx-auto"
                     >
-                        <button 
-                            onClick={login}
-                            className="bg-slate-950 text-white px-8 py-4 rounded-full font-bold text-lg flex items-center justify-center gap-2 hover:bg-black transition-all duration-300 shadow-2xl shadow-slate-950/30 active:scale-95 group/btn overflow-hidden relative mx-auto"
-                        >
-                            <span className="relative z-10 uppercase tracking-tight">Get Started Free</span>
-                            <ChevronRight size={20} strokeWidth={3} className="relative z-10 transition-transform group-hover/btn:translate-x-0.5" />
-                        </button>
+                        <div className="relative group">
+                            {/* Animated Glow Effect */}
+                            <div className="absolute -inset-1.5 bg-gradient-to-r from-primary via-purple-500 to-blue-500 rounded-[32px] blur-xl opacity-20 group-hover:opacity-40 transition duration-1000 group-hover:duration-200 animate-pulse"></div>
+
+                            <div className="relative flex items-center bg-white rounded-full p-1.5 shadow-[0_10px_30px_rgba(0,0,0,0.08)] border border-slate-100/80">
+                                <div className="flex-1 flex items-center px-4">
+                                    <input
+                                        type="url"
+                                        placeholder="Your Website Link Here..."
+                                        className="w-full bg-transparent py-2.5 text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none"
+                                        onKeyDown={(e) => {
+                                            if (e.key === 'Enter') {
+                                                login();
+                                            }
+                                        }}
+                                    />
+                                </div>
+                                <button 
+                                    onClick={login}
+                                    className="bg-slate-950 text-white px-6 py-2.5 rounded-full font-bold text-sm flex items-center justify-center gap-2 hover:bg-black transition-all duration-300 shadow-lg shadow-slate-950/20 active:scale-95 group/btn overflow-hidden relative"
+                                >
+                                    <span className="relative z-10 uppercase tracking-tight">Ship Now</span>
+                                    <ChevronRight size={14} strokeWidth={3} className="relative z-10 transition-transform group-hover/btn:translate-x-0.5" />
+                                </button>
+                            </div>
+                        </div>
                         <p className="mt-4 text-[11px] font-black uppercase tracking-widest text-slate-400">
                             No credit card required • Instant setup
                         </p>
