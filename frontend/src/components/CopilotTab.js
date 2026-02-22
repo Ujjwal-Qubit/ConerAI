@@ -112,6 +112,32 @@ export default function CopilotTab({ projectId }) {
                   return <div key={idx}>{line || <br />}</div>;
                 })}
               </div>
+              
+              {/* Render data as table if available */}
+              {msg.data && Object.keys(msg.data).length > 0 && (
+                <div className="mt-4 border border-white/10 rounded-lg overflow-hidden">
+                  <table className="w-full text-xs">
+                    <thead className="bg-zinc-800/70">
+                      <tr>
+                        <th className="text-left px-3 py-2 font-semibold text-purple-400">Metric</th>
+                        <th className="text-right px-3 py-2 font-semibold text-purple-400">Value</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-white/5">
+                      {Object.entries(msg.data).map(([key, value], i) => (
+                        <tr key={i} className="hover:bg-zinc-800/30 transition-colors">
+                          <td className="px-3 py-2 text-zinc-300 capitalize">
+                            {key.replace(/_/g, ' ')}
+                          </td>
+                          <td className="px-3 py-2 text-right font-medium text-white">
+                            {typeof value === 'number' && key.includes('rate') ? `${value}%` : value}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
             </div>
           </div>
         ))}
