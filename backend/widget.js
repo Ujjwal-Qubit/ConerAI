@@ -415,7 +415,7 @@ root.innerHTML=
   '</div>'+
   '<div class="ep-powered-by">'+
     '<div class="ep-powered-logo"><div class="ep-powered-logo-inner"></div></div>'+
-    '<span>Powered by <a href="https://coner.ai" target="_blank">Coner.AI</a></span>'+
+    '<span>Powered by <a href="https://rag-chat-widget-1.preview.emergentagent.com/" target="_blank">Coner.AI</a></span>'+
   '</div>'+
 '</div>'+
 
