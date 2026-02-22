@@ -109,7 +109,12 @@ css.textContent=`
 @keyframes epFadeUp{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
 
 /* ── Input bar ── */
-.ep-input-wrap{padding:12px;border-top:1px solid #f0f0f0;display:flex;gap:8px;align-items:center;}
+.ep-input-wrap{padding:12px 12px 8px 12px;border-top:1px solid #f0f0f0;display:flex;gap:8px;align-items:center;}
+.ep-powered-by{padding:0 12px 10px 12px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;color:#999;border-top:1px solid #f5f5f5;}
+.ep-powered-logo{width:14px;height:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#6C63FF 0%,#4F46E5 100%);border-radius:3px;}
+.ep-powered-logo-inner{width:7px;height:7px;background:#fff;border-radius:2px;transform:rotate(45deg);}
+.ep-powered-by a{color:#6C63FF;text-decoration:none;font-weight:600;}
+.ep-powered-by a:hover{color:#4F46E5;}
 .ep-input{flex:1;border:1px solid #e5e5e5;border-radius:10px;padding:10px 14px;font-size:13px;outline:none;transition:border .15s;background:#fafafa;}
 .ep-input:focus{border-color:var(--ep-c,#7C3AED);background:#fff;}
 .ep-ibtn{width:36px;height:36px;border:none;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s,transform .15s;}
