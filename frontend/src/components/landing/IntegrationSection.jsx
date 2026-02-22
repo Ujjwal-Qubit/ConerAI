@@ -8,8 +8,8 @@ const IntegrationSection = () => {
     const [copied, setCopied] = useState(false);
 
     const codeSnippet = `<script
-  src="https://cdn.coner.ai/widget.js"
-  data-id="YOUR_UNIQUE_ID"
+  src="https://cdn.coner.ai/api/widget.js"
+  data-project-key="YOUR_PROJECT_KEY"
   async
 ></script>`;
 
