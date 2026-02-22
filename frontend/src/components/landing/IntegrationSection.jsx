@@ -127,7 +127,7 @@ const IntegrationSection = () => {
                                                 <br />
                                                 {"  "}<span className="text-purple-400">async</span>
                                                 <br />
-                                                <span className="text-purple-400">{">"}</"}</>script{">"}</span>
+                                                <span className="text-purple-400">{">"}&lt;/script{">"}</span>
                                             </code>
                                         </pre>
 
