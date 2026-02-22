@@ -379,6 +379,7 @@ css.textContent=`
 document.head.appendChild(css);
 
 /* ── SVGs ── */
+var SVG_LOGO='<div class="ep-fab-logo"><div class="ep-fab-logo-inner"></div></div>';
 var SVG_CHAT='<svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>';
 var SVG_X_16='<svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#555;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
 var SVG_X_11='<svg viewBox="0 0 24 24" style="width:11px;height:11px;stroke:rgba(255,255,255,.55);fill:none;stroke-width:2.5;stroke-linecap:round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
