@@ -6,7 +6,7 @@ const Footer = () => {
             <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
                 <div className="md:col-span-2">
                     <div className="flex items-center gap-2 mb-6">
-                        <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                        <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-gradient-to-br from-[#6C63FF] to-[#4F46E5]">
                             <div className="w-4 h-4 bg-white rounded-sm rotate-45"></div>
                         </div>
                         <span className="text-xl font-bold tracking-tight">Coner.AI</span>
