@@ -93,16 +93,12 @@ const Hero = () => {
                     <ContainerScroll titleComponent={null}>
                         <div className="w-full h-[30rem] md:h-[43rem] flex items-center justify-center">
                             <div className="max-w-7xl w-full border-4 border-[#6C6C6C] p-2 md:p-6 bg-[#222222] rounded-[30px] shadow-2xl">
-                                <div className="w-full h-full rounded-[28px] overflow-hidden shadow-xl p-6 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center">
-                                    <div className="text-center space-y-4">
-                                        <div className="w-20 h-20 bg-primary/20 rounded-full mx-auto flex items-center justify-center">
-                                            <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
-                                                <div className="w-5 h-5 bg-white rounded-md rotate-45"></div>
-                                            </div>
-                                        </div>
-                                        <h3 className="text-3xl font-black text-white">Coner Dashboard</h3>
-                                        <p className="text-slate-400 max-w-md mx-auto">Your AI-powered growth engine awaits. Sign up to see your personalized dashboard.</p>
-                                    </div>
+                                <div className="w-full h-full rounded-[28px] overflow-hidden shadow-xl p-6 bg-black">
+                                    <img
+                                        src="/preview.png"
+                                        alt="Coner AI Dashboard Preview"
+                                        className="w-full h-auto object-contain"
+                                    />
                                 </div>
                             </div>
                         </div>
