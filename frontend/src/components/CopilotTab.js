@@ -33,34 +33,11 @@ export default function CopilotTab({ projectId }) {
       const { status, data, explanation, error } = res.data;
 
       if (status === "success") {
-        // Format the response nicely
-        let responseText = explanation || "Here's what I found:";
-        
-        // Add data summary if available
-        if (data) {
-          responseText += "\n\n**Data:**";
-          Object.entries(data).forEach(([key, value]) => {
-            if (typeof value === 'object' && !Array.isArray(value)) {
-              responseText += `\n• ${key}:`;
-              Object.entries(value).forEach(([k, v]) => {
-                responseText += `\n  - ${k}: ${v}`;
-              });
-            } else if (Array.isArray(value)) {
-              responseText += `\n• ${key}:`;
-              value.forEach((item) => {
-                if (typeof item === 'object') {
-                  responseText += `\n  - ${item.keyword || item.name || 'item'}: ${item.count || item.value || ''}`;
-                } else {
-                  responseText += `\n  - ${item}`;
-                }
-              });
-            } else {
-              responseText += `\n• ${key}: ${value}`;
-            }
-          });
-        }
-
-        setMessages((prev) => [...prev, { role: "assistant", content: responseText }]);
+        setMessages((prev) => [...prev, { 
+          role: "assistant", 
+          content: explanation || "Here's what I found:",
+          data: data // Store data separately for table rendering
+        }]);
       } else {
         setMessages((prev) => [
           ...prev,
