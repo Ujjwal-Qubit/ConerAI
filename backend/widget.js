@@ -995,7 +995,7 @@ fab.onclick=function(){
   if(VOICE)return;
   OPEN=!OPEN;
   if(OPEN){chat.classList.remove('morphing-out');chat.classList.add('open');fab.innerHTML=SVG_X_16;}
-  else{chat.classList.add('morphing-out');setTimeout(function(){chat.classList.remove('open','morphing-out');},300);fab.innerHTML=SVG_CHAT;}
+  else{chat.classList.add('morphing-out');setTimeout(function(){chat.classList.remove('open','morphing-out');},300);fab.innerHTML=SVG_LOGO+'<div class="ep-fab-tooltip">Conar is ON-SITE :)</div>';}
 };
 
 /* Close chat header button */
