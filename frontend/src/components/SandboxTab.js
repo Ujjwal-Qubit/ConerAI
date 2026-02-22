@@ -590,7 +590,7 @@ export default function SandboxTab({ project }) {
 
   /* ── STT ── */
   function startListeningInner() {
-    if (mutedRef.current || sendingRef.current) return;
+    if (mutedRef.current || sendingRef.current) return; // Guard: Do not start mic if muted
     if (!("webkitSpeechRecognition" in window || "SpeechRecognition" in window)) {
       toast.error("Voice recognition not supported in this browser");
       return;
