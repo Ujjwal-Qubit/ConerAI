@@ -1043,13 +1043,22 @@ viOrb.onclick=function(){
 viMute.onclick=function(){
   MUTED=!MUTED;
   if(MUTED){
-    stopListening();stopTTS();
+    // Mute: Stop only microphone input, do NOT stop TTS
+    stopListening();
+    // Do NOT call stopTTS() or setVState() if currently speaking
+    if(VSTATE==='listening'){
+      setVState('idle'); // Move from listening to idle, but keep voice island open
+    }
     viMute.classList.add('on');
     viMute.innerHTML=SVG_CTRL_MIC_OFF;
-    if(VSTATE!=='processing')setVState('idle');
   } else {
+    // Unmute: Restart mic if voice mode is active and not processing
     viMute.classList.remove('on');
     viMute.innerHTML=SVG_CTRL_MIC;
+    // Immediately start listening if voice mode is active and idle
+    if(VOICE&&VSTATE==='idle'){
+      setTimeout(function(){startListening();},100);
+    }
   }
 };
 })();
