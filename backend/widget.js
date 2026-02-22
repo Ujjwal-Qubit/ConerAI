@@ -62,9 +62,14 @@ css.textContent=`
 .ep-widget *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;}
 
 /* ── FAB ── */
-.ep-fab{position:fixed;bottom:20px;right:20px;z-index:99999;background:var(--ep-c,#7C3AED);width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,0,0,.15);transition:transform .3s cubic-bezier(.4,0,.2,1),box-shadow .3s,opacity .2s;}
+.ep-fab{position:fixed;bottom:20px;right:20px;z-index:99999;background:linear-gradient(135deg,#6C63FF 0%,#4F46E5 100%);width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,0,0,.15),0 0 0 0 rgba(108,99,255,0.4);transition:transform .3s cubic-bezier(.4,0,.2,1),box-shadow .3s,opacity .2s;animation:ep-fab-pulse 2s infinite;}
 .ep-fab:hover{transform:scale(1.08);}
-.ep-fab svg{width:24px;height:24px;fill:#fff;}
+.ep-fab:hover .ep-fab-tooltip{opacity:1;transform:translateY(-8px) scale(1);}
+.ep-fab-logo{width:28px;height:28px;display:flex;align-items:center;justify-content:center;}
+.ep-fab-logo-inner{width:14px;height:14px;background:#fff;border-radius:3px;transform:rotate(45deg);}
+.ep-fab-tooltip{position:absolute;bottom:70px;right:0;background:#1f2937;color:#fff;padding:8px 14px;border-radius:10px;font-size:12px;font-weight:600;white-space:nowrap;opacity:0;transform:translateY(-4px) scale(0.95);transition:all .2s cubic-bezier(.4,0,.2,1);pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.2);}
+.ep-fab-tooltip::after{content:'';position:absolute;bottom:-4px;right:18px;width:8px;height:8px;background:#1f2937;transform:rotate(45deg);}
+@keyframes ep-fab-pulse{0%,100%{box-shadow:0 4px 20px rgba(0,0,0,.15),0 0 0 0 rgba(108,99,255,0.4);}50%{box-shadow:0 4px 20px rgba(0,0,0,.15),0 0 0 8px rgba(108,99,255,0);}}
 
 /* ── Chat Panel ── */
 .ep-chat{position:fixed;bottom:88px;right:20px;z-index:99998;width:380px;max-width:calc(100vw - 32px);height:520px;max-height:calc(100vh - 120px);background:#fff;border-radius:16px;box-shadow:0 8px 40px rgba(0,0,0,.12);display:none;flex-direction:column;overflow:hidden;transform-origin:bottom right;}
