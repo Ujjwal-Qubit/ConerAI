@@ -381,7 +381,7 @@ document.head.appendChild(css);
 /* ── SVGs ── */
 var SVG_LOGO='<div class="ep-fab-logo"><div class="ep-fab-logo-inner"></div></div>';
 var SVG_CHAT='<svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>';
-var SVG_X_16='<svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#555;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+var SVG_X_16='<svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
 var SVG_X_11='<svg viewBox="0 0 24 24" style="width:11px;height:11px;stroke:rgba(255,255,255,.55);fill:none;stroke-width:2.5;stroke-linecap:round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
 var SVG_SEND='<svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>';
 var MIC_ICON='<path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" fill="rgba(255,255,255,.9)" stroke="none"/><path d="M19 10v2a7 7 0 01-14 0v-2" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="19" x2="12" y2="23" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="16" y2="23" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round"/>';
