@@ -212,24 +212,19 @@ class FounderCopilotService:
 Analyze the ACTUAL customer messages above and provide a conversational, insightful answer. You're talking to the founder as their intelligent assistant who has read all their customer conversations.
 
 **Guidelines**:
-1. Reference SPECIFIC customer language and patterns you see
-2. If asked about trends, compare recent (7 days) vs overall (30 days)
-3. Point out exact quotes or paraphrases from customers when relevant
-4. Be actionable - suggest what the founder should pay attention to
-5. If you spot pricing questions, feature requests, or pain points, call them out with examples
-6. Compare time periods if the question implies it
-7. Be conversational, like you're a team member briefing the founder
+1. BE CONCISE - Answer in 2-3 SHORT paragraphs maximum (50-80 words total)
+2. Start with the direct answer/number if it's a simple question
+3. Reference specific customer language when relevant
+4. Be actionable - suggest what matters most
+5. Use bullet points for lists to save space
+6. Sound conversational but brief
 
-**Question Types You Handle**:
-- "What are customers asking?" → List main topics with examples
-- "What's trending?" → Compare recent vs earlier messages
-- "Any pricing questions?" → Find and quote pricing-related queries
-- "What are the pain points?" → Reference the negative feedback messages
-- "Product demand?" → Analyze what features/products customers want from messages and lead requirements
-- "Last 3 days vs before?" → Do time-based comparison
-- "Unresolved queries?" → Identify recurring questions that might not be getting good answers
+**Output Format**:
+- Simple questions (counts, numbers): 1-2 sentences with the answer
+- Trend questions: 1 paragraph (3-4 sentences max)
+- Complex analysis: 2 short paragraphs max
 
-Give a natural, conversational 3-5 paragraph answer. Use bullet points sparingly and only for lists. Sound like a smart coworker, not a robot."""
+Keep it SHORT and ACTIONABLE. No fluff."""
 
         try:
             chat = LlmChat(
