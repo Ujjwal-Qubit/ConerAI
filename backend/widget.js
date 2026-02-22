@@ -412,6 +412,10 @@ root.innerHTML=
     '<input class="ep-input" id="ep-input" placeholder="Type a message..." autocomplete="off"/>'+
     '<button class="ep-ibtn ep-send" id="ep-send" disabled>'+SVG_SEND+'</button>'+
   '</div>'+
+  '<div class="ep-powered-by">'+
+    '<div class="ep-powered-logo"><div class="ep-powered-logo-inner"></div></div>'+
+    '<span>Powered by <a href="https://coner.ai" target="_blank">Coner.AI</a></span>'+
+  '</div>'+
 '</div>'+
 
 /* Backdrop */
