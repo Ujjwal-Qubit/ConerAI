@@ -710,11 +710,19 @@ export default function SandboxTab({ project }) {
     mutedRef.current = nm;
     setMuted(nm);
     if (nm) {
+      // Mute: Stop only microphone input, do NOT stop TTS
       stopListening();
-      stopTTS();
-      if (vStateRef.current !== "processing") setVState("idle");
+      // Do NOT call stopTTS() or setVState() if currently speaking
+      if (vStateRef.current === "listening") {
+        setVState("idle"); // Move from listening to idle, but keep voice island open
+      }
+    } else {
+      // Unmute: Restart mic if voice mode is active and idle
+      if (voiceModeRef.current && vStateRef.current === "idle") {
+        setTimeout(() => startListeningInner(), 100);
+      }
     }
-  }, [stopListening, stopTTS, setVState]);
+  }, [stopListening, setVState]);
 
   /* ── Feedback ── */
   const giveFeedback = async (msgId, feedback) => {
