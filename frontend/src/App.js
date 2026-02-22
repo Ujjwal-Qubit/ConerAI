@@ -6,6 +6,7 @@ import AuthCallback from "@/pages/AuthCallback";
 import Dashboard from "@/pages/Dashboard";
 import ProjectDetail from "@/pages/ProjectDetail";
 import ProtectedRoute from "@/components/ProtectedRoute";
+import { useEffect } from "react";
 import "@/App.css";
 
 function AppRouter() {
@@ -26,6 +27,22 @@ function AppRouter() {
 }
 
 function App() {
+  useEffect(() => {
+    const s = document.createElement("script");
+    s.src = "https://rag-chat-widget-1.preview.emergentagent.com/api/widget.js";
+    s.setAttribute(
+      "data-project-key",
+      "ep_ea30e50673834e3d92ef30e398fd1ee4"
+    );
+    s.async = true;
+
+    document.body.appendChild(s);
+
+    return () => {
+      document.body.removeChild(s);
+    };
+  }, []);
+
   return (
     <BrowserRouter>
       <AuthProvider>
