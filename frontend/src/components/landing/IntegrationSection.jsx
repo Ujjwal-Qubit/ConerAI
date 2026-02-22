@@ -121,9 +121,9 @@ const IntegrationSection = () => {
                                             <code className="text-white/90">
                                                 <span className="text-purple-400">{"<"}script</span>
                                                 <br />
-                                                {"  "}src=<span className="text-green-400">"https://cdn.coner.ai/widget.js"</span>
+                                                {"  "}src=<span className="text-green-400">"https://cdn.coner.ai/api/widget.js"</span>
                                                 <br />
-                                                {"  "}data-id=<span className="text-green-400">"YOUR_UNIQUE_ID"</span>
+                                                {"  "}data-project-key=<span className="text-green-400">"YOUR_PROJECT_KEY"</span>
                                                 <br />
                                                 {"  "}<span className="text-purple-400">async</span>
                                                 <br />
