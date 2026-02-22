@@ -1002,7 +1002,7 @@ fab.onclick=function(){
 $('ep-close').onclick=function(){
   OPEN=false;chat.classList.add('morphing-out');
   setTimeout(function(){chat.classList.remove('open','morphing-out');},300);
-  fab.innerHTML=SVG_CHAT;
+  fab.innerHTML=SVG_LOGO+'<div class="ep-fab-tooltip">Conar is ON-SITE :)</div>';
 };
 
 /* New Chat button */
