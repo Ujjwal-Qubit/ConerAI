@@ -24,7 +24,7 @@ const Hero = () => {
                                 </div>
                             ))}
                         </div>
-                        <span className="text-[11px] font-bold text-primary tracking-tight">•  Coner on 50+ Apps</span>
+                        <span className="text-[11px] font-bold text-primary tracking-tight">•  Used across 50+ apps</span>
                     </motion.div>
 
                     {/* Headline */}
