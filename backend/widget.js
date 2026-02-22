@@ -841,7 +841,7 @@ function stopMicVisualization(){
 
 /* ── STT ── */
 function startListening(){
-  if(MUTED||SENDING)return;
+  if(MUTED||SENDING)return; // Guard: Do not start mic if muted
   if(!('webkitSpeechRecognition' in window||'SpeechRecognition' in window)){viLbl.textContent='Voice unsupported';return;}
   stopTTS();
   if(RECOG){try{RECOG.stop();}catch(e){}RECOG=null;}
