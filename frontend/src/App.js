@@ -12,23 +12,41 @@ import "@/App.css";
 function AppRouter() {
   const location = useLocation();
 
-  // Check URL fragment for session_id synchronously during render (prevents race conditions)
-  if (location.hash?.includes('session_id=')) {
+  // Handle auth callback
+  if (location.hash?.includes("session_id=")) {
     return <AuthCallback />;
   }
 
   return (
     <Routes>
       <Route path="/" element={<LandingPage />} />
-      <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-      <Route path="/project/:projectId" element={<ProtectedRoute><ProjectDetail /></ProtectedRoute>} />
+      <Route
+        path="/dashboard"
+        element={
+          <ProtectedRoute>
+            <Dashboard />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/project/:projectId"
+        element={
+          <ProtectedRoute>
+            <ProjectDetail />
+          </ProtectedRoute>
+        }
+      />
     </Routes>
   );
 }
 
 function App() {
   useEffect(() => {
+    // Prevent duplicate script injection
+    if (document.querySelector("#emergent-chat-widget")) return;
+
     const s = document.createElement("script");
+    s.id = "emergent-chat-widget";
     s.src = "https://rag-chat-widget-1.preview.emergentagent.com/api/widget.js";
     s.setAttribute(
       "data-project-key",
@@ -37,10 +55,6 @@ function App() {
     s.async = true;
 
     document.body.appendChild(s);
-
-    return () => {
-      document.body.removeChild(s);
-    };
   }, []);
 
   return (

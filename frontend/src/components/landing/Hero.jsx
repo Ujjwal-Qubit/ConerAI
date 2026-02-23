@@ -45,7 +45,7 @@ const Hero = () => {
                         transition={{ duration: 0.8, delay: 0.2 }}
                         className="text-lg md:text-xl text-slate-500 max-w-2xl font-bold leading-tight mb-8"
                     >
-                        Deploy AI agents that actually convert. <br className="hidden md:block" />
+                        Deploy Smart agents that actually convert. <br className="hidden md:block" />
                         Sync qualified leads to your CRM in real-time.
                     </motion.p>
 
