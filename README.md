@@ -6,7 +6,7 @@
 
 ## Promo Video
 
-<video src="docs/media/coner-ai-promo.mp4" controls width="100%"></video>
+[![ConerAI Promo Preview](docs/media/coner-ai-promo-preview.gif)](docs/media/coner-ai-promo.mp4)
 
 ---
 
