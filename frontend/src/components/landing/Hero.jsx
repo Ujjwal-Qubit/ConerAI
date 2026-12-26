@@ -96,7 +96,7 @@ const Hero = () => {
                                 <div className="w-full h-full rounded-[28px] overflow-hidden shadow-xl p-6 bg-black">
                                     <img
                                         src="/preview.png"
-                                        alt="Coner AI Dashboard Preview"
+                                        alt="ConerAI Dashboard Preview"
                                         className="w-full h-auto object-contain"
                                     />
                                 </div>

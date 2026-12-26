@@ -31,7 +31,7 @@ const FeatureGrid = () => {
                                 AI-Powered Acquisition at Scale
                             </h2>
                             <p className="mt-6 text-left text-lg text-slate-300 font-medium leading-snug">
-                                Coner.AI deploys intelligent agents that don't just chat—they convert. Qualify leads 24/7.
+                                ConerAI deploys intelligent agents that don't just chat—they convert. Qualify leads 24/7.
                             </p>
                         </div>
                         <div className="absolute right-[-10%] top-[10%] lg:right-[-5%] xl:right-[0%] w-[350px] md:w-[500px] h-[350px] md:h-[500px] bg-primary/20 rounded-full blur-3xl pointer-events-none" />

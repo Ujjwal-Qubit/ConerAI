@@ -93,7 +93,7 @@ export default function AnalyticsTab({ projectId }) {
                 : "text-zinc-400 hover:text-white hover:bg-zinc-800/50"
             }`}
           >
-            Talk to Corner
+            Talk to ConerAI
           </button>
         </div>
 

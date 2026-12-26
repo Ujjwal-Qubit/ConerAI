@@ -18,7 +18,7 @@ export default function WidgetConfigTab({ project }) {
 
   const embedScript = `<script src="${BACKEND_URL}/api/widget.js" data-project-key="${project.api_key}" async></script>`;
 
-  const reactCode = `// EmergentPulse React Widget
+  const reactCode = `// ConerAI React Widget
 // Drop this into any React component
 useEffect(() => {
   const s = document.createElement('script');

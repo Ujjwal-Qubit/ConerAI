@@ -61,7 +61,7 @@ export default function CopilotTab({ projectId }) {
       <div className="bg-gradient-to-r from-purple-500/10 to-blue-500/10 border-b border-white/5 p-4">
         <div className="flex items-center gap-2">
           <Sparkles className="w-5 h-5 text-purple-400" />
-          <h3 className="font-heading font-semibold text-white">Talk to Corner</h3>
+          <h3 className="font-heading font-semibold text-white">Talk to ConerAI</h3>
         </div>
         <p className="text-xs text-zinc-400 mt-1">Ask questions about your analytics data</p>
       </div>
@@ -80,7 +80,7 @@ export default function CopilotTab({ projectId }) {
               {msg.role === "assistant" && (
                 <div className="flex items-center gap-2 mb-2">
                   <Sparkles className="w-4 h-4 text-purple-400" />
-                  <span className="text-xs font-medium text-purple-400">Corner AI</span>
+                  <span className="text-xs font-medium text-purple-400">ConerAI</span>
                 </div>
               )}
               <div className="text-sm whitespace-pre-wrap">

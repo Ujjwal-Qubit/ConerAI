@@ -2,7 +2,7 @@
 import logging
 from datetime import datetime, timezone, timedelta
 from typing import Dict, List, Any
-from emergentintegrations.llm.chat import LlmChat, UserMessage
+from services.llm_service import chat_completion
 import json
 
 logger = logging.getLogger(__name__)
@@ -11,9 +11,11 @@ logger = logging.getLogger(__name__)
 class FounderCopilotService:
     """Service to handle natural language analytics queries with actual conversation analysis."""
     
-    def __init__(self, db, emergent_llm_key: str):
+    def __init__(self, db, api_key: str = None, model: str = "openai/gpt-4o-mini", api_base: str = None):
         self.db = db
-        self.llm_key = emergent_llm_key
+        self.llm_key = api_key
+        self.model = model
+        self.api_base = api_base
     
     async def query(self, project_id: str, natural_query: str) -> Dict[str, Any]:
         """
@@ -183,7 +185,7 @@ class FounderCopilotService:
         ]) if data["leads"] else "No leads captured yet."
         
         # Build comprehensive analysis prompt
-        analysis_prompt = f"""You are Corner AI, an intelligent analytics assistant helping a business founder understand their customer conversations in depth.
+        analysis_prompt = f"""You are ConerAI, an intelligent analytics assistant helping a business founder understand their customer conversations in depth.
 
 **Context (Last 30 Days)**:
 - Total Conversations: {data['total_conversations']}
@@ -227,13 +229,15 @@ Analyze the ACTUAL customer messages above and provide a conversational, insight
 Keep it SHORT and ACTIONABLE. No fluff."""
 
         try:
-            chat = LlmChat(
+            explanation = await chat_completion(
+                messages=[
+                    {"role": "system", "content": "You are ConerAI, an intelligent analytics assistant."},
+                    {"role": "user", "content": analysis_prompt},
+                ],
+                model=self.model,
                 api_key=self.llm_key,
-                session_id=f"copilot_{hash(query) % 10000}",
-                system_message="You are Corner AI, an intelligent analytics assistant."
-            ).with_model("openai", "gpt-4o-mini")
-            
-            explanation = await chat.send_message(UserMessage(text=analysis_prompt))
+                api_base=self.api_base,
+            )
             
             # Build data summary
             satisfaction_rate = 0

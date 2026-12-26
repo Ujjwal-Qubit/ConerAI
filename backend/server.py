@@ -20,13 +20,13 @@ from pydantic import BaseModel, Field
 from typing import List, Optional, Dict, Any
 from datetime import datetime, timezone, timedelta
 from bs4 import BeautifulSoup
-from emergentintegrations.llm.chat import LlmChat, UserMessage
 
-# Import Phase 1 workers and services
+# Import workers and services
 from workers.email_summary_worker import trigger_email_summary
 from workers.learning_extraction_worker import trigger_learning_extraction, search_learned_patterns
 from workers.insight_aggregator import aggregate_insights, trigger_insight_aggregation
 from services.copilot_service import FounderCopilotService
+from services.llm_service import chat_completion, chat_completion_stream
 from services.platform_admin_service import get_platform_stats
 
 ROOT_DIR = Path(__file__).parent
@@ -36,8 +36,10 @@ mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
-EMERGENT_LLM_KEY = os.environ.get('EMERGENT_LLM_KEY')
-EMERGENT_PROXY_URL = "https://integrations.emergentagent.com/llm"
+LLM_MODEL = os.environ.get('LLM_MODEL', 'openai/gpt-4o-mini')
+LLM_API_KEY = os.environ.get('LLM_API_KEY') or os.environ.get('OPENAI_API_KEY')
+LLM_API_BASE = os.environ.get('LLM_API_BASE') or None
+OAUTH_SESSION_URL = os.environ.get('OAUTH_SESSION_URL', '')
 
 # Local embedding model for semantic search
 embedding_model = SentenceTransformer('all-MiniLM-L6-v2')
@@ -45,7 +47,7 @@ logger_st = logging.getLogger("sentence_transformers")
 logger_st.setLevel(logging.WARNING)
 
 # Initialize Founder Copilot Service
-copilot_service = FounderCopilotService(db, EMERGENT_LLM_KEY)
+copilot_service = FounderCopilotService(db, api_key=LLM_API_KEY, model=LLM_MODEL, api_base=LLM_API_BASE)
 
 app = FastAPI()
 api_router = APIRouter(prefix="/api")
@@ -336,9 +338,11 @@ async def auth_session(request: Request, response: Response):
     session_id = body.get("session_id")
     if not session_id:
         raise HTTPException(status_code=400, detail="session_id required")
+    if not OAUTH_SESSION_URL:
+        raise HTTPException(status_code=501, detail="OAUTH_SESSION_URL is not configured")
     async with httpx.AsyncClient() as http_client:
         resp = await http_client.get(
-            "https://demobackend.emergentagent.com/auth/v1/env/oauth/session-data",
+            OAUTH_SESSION_URL,
             headers={"X-Session-ID": session_id}
         )
         if resp.status_code != 200:
@@ -607,13 +611,13 @@ async def widget_message(data: ChatMessageRequest, request: Request):
         return {"message_id": assistant_msg_id, "content": ctx["content"], "source": "correction"}
 
     try:
-        chat = LlmChat(
-            api_key=EMERGENT_LLM_KEY,
-            session_id=f"widget_{data.session_id}",
-            system_message=ctx["system_prompt"],
-            initial_messages=ctx["chat_messages"]
-        ).with_model("openai", "gpt-4o-mini")
-        response_text = await chat.send_message(UserMessage(text=data.content))
+        messages = ctx["chat_messages"] + [{"role": "user", "content": data.content}]
+        response_text = await chat_completion(
+            messages=messages,
+            model=LLM_MODEL,
+            api_key=LLM_API_KEY,
+            api_base=LLM_API_BASE,
+        )
     except Exception as e:
         logger.error(f"LLM error: {e}")
         response_text = "I'm having trouble processing your request right now. Please try again in a moment."
@@ -675,20 +679,14 @@ async def widget_message_stream(data: ChatMessageRequest, request: Request):
     async def event_generator():
         full_response = ""
         try:
-            response = litellm.completion(
-                model="gpt-4o-mini",
+            async for token in chat_completion_stream(
                 messages=chat_messages,
-                api_key=EMERGENT_LLM_KEY,
-                api_base=EMERGENT_PROXY_URL,
-                custom_llm_provider="openai",
-                stream=True
-            )
-            for chunk in response:
-                delta = chunk.choices[0].delta
-                if hasattr(delta, 'content') and delta.content:
-                    token = delta.content
-                    full_response += token
-                    yield f"data: {json.dumps({'token': token})}\n\n"
+                model=LLM_MODEL,
+                api_key=LLM_API_KEY,
+                api_base=LLM_API_BASE,
+            ):
+                full_response += token
+                yield f"data: {json.dumps({'token': token})}\n\n"
         except Exception as e:
             logger.error(f"Streaming LLM error: {e}")
             full_response = "I'm having trouble processing your request. Please try again."
@@ -871,7 +869,7 @@ async def create_correction(project_id: str, data: CorrectionCreate, user: dict 
 # ─── Root ───
 @api_router.get("/")
 async def root():
-    return {"message": "EmergentPulse AI API", "version": "1.0.0"}
+    return {"message": "ConerAI API", "version": "1.0.0"}
 
 # ─── Document Parser Functions ───
 import io
@@ -1684,48 +1682,6 @@ async def get_admin_stats(request: Request, view: str = None, format: str = None
         raise HTTPException(status_code=500, detail="Failed to fetch admin stats")
 
 
-# ───────────────────────────────────────────────────────────────────────────────
-
-app.include_router(api_router)
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_credentials=True,
-    allow_origins=os.environ.get('CORS_ORIGINS', '*').split(','),
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
-@app.on_event("startup")
-async def startup():
-    await db.users.create_index("email", unique=True)
-    await db.users.create_index("user_id", unique=True)
-    await db.user_sessions.create_index("session_token")
-    await db.projects.create_index("user_id")
-    await db.projects.create_index("api_key", unique=True)
-    await db.knowledge_sources.create_index("project_id")
-    await db.knowledge_chunks.create_index("project_id")
-    await db.knowledge_chunks.create_index("source_id")
-    await db.conversations.create_index("project_id")
-    await db.conversations.create_index("session_id", unique=True)
-    await db.messages.create_index("session_id")
-    await db.messages.create_index("project_id")
-    await db.leads.create_index("project_id")
-    await db.corrections.create_index("project_id")
-    
-    # NEW: Phase 1 - Indexes for new collections
-    await db.learned_patterns.create_index("project_id")
-    await db.learned_patterns.create_index("message_id")
-    await db.insight_summaries.create_index("project_id")
-    await db.insight_summaries.create_index([("project_id", 1), ("metric_type", 1)])
-    
-    logger.info("EmergentPulse AI backend started")
-
-@app.on_event("shutdown")
-async def shutdown():
-    client.close()
-
-
 # ─── Lead Export Endpoint ───
 @api_router.get("/projects/{project_id}/leads/export")
 async def export_leads(project_id: str, user: dict = Depends(get_current_user)):
@@ -1794,3 +1750,45 @@ async def update_lead_details(
     
     lead = await db.leads.find_one({"lead_id": lead_id}, {"_id": 0})
     return lead
+
+
+# ───────────────────────────────────────────────────────────────────────────────
+
+app.include_router(api_router)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_credentials=True,
+    allow_origins=os.environ.get('CORS_ORIGINS', '*').split(','),
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+@app.on_event("startup")
+async def startup():
+    await db.users.create_index("email", unique=True)
+    await db.users.create_index("user_id", unique=True)
+    await db.user_sessions.create_index("session_token")
+    await db.projects.create_index("user_id")
+    await db.projects.create_index("api_key", unique=True)
+    await db.knowledge_sources.create_index("project_id")
+    await db.knowledge_chunks.create_index("project_id")
+    await db.knowledge_chunks.create_index("source_id")
+    await db.conversations.create_index("project_id")
+    await db.conversations.create_index("session_id", unique=True)
+    await db.messages.create_index("session_id")
+    await db.messages.create_index("project_id")
+    await db.leads.create_index("project_id")
+    await db.corrections.create_index("project_id")
+    
+    # NEW: Phase 1 - Indexes for new collections
+    await db.learned_patterns.create_index("project_id")
+    await db.learned_patterns.create_index("message_id")
+    await db.insight_summaries.create_index("project_id")
+    await db.insight_summaries.create_index([("project_id", 1), ("metric_type", 1)])
+    
+    logger.info("ConerAI backend started")
+
+@app.on_event("shutdown")
+async def shutdown():
+    client.close()

@@ -4,7 +4,7 @@ import asyncio
 import logging
 import resend
 from datetime import datetime, timezone
-from emergentintegrations.llm.chat import LlmChat, UserMessage
+from services.llm_service import chat_completion
 from pathlib import Path
 from dotenv import load_dotenv
 
@@ -17,7 +17,9 @@ logger = logging.getLogger(__name__)
 # Get env vars AFTER loading .env
 RESEND_API_KEY = os.environ.get('RESEND_API_KEY', '')
 SENDER_EMAIL = os.environ.get('SENDER_EMAIL', 'onboarding@resend.dev')
-EMERGENT_LLM_KEY = os.environ.get('EMERGENT_LLM_KEY')
+LLM_MODEL = os.environ.get('LLM_MODEL', 'openai/gpt-4o-mini')
+LLM_API_KEY = os.environ.get('LLM_API_KEY') or os.environ.get('OPENAI_API_KEY')
+LLM_API_BASE = os.environ.get('LLM_API_BASE') or None
 
 # Initialize Resend
 if RESEND_API_KEY:
@@ -97,13 +99,15 @@ Generate a professional email summary that includes:
 Keep it concise (3-4 paragraphs) and actionable. Use a warm, professional tone."""
         
         try:
-            chat = LlmChat(
-                api_key=EMERGENT_LLM_KEY,
-                session_id=f"email_summary_{lead_id}",
-                system_message="You are a helpful AI assistant summarizing customer conversations."
-            ).with_model("openai", "gpt-4o-mini")
-            
-            summary_content = await chat.send_message(UserMessage(text=summary_prompt))
+            summary_content = await chat_completion(
+                messages=[
+                    {"role": "system", "content": "You are a helpful AI assistant summarizing customer conversations."},
+                    {"role": "user", "content": summary_prompt},
+                ],
+                model=LLM_MODEL,
+                api_key=LLM_API_KEY,
+                api_base=LLM_API_BASE,
+            )
         except Exception as e:
             logger.error(f"LLM summary generation failed: {e}")
             summary_content = f"Thank you for your interest in {project.get('name', '')}. Our team will review your conversation and get back to you shortly."

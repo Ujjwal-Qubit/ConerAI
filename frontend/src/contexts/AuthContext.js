@@ -30,9 +30,13 @@ export function AuthProvider({ children }) {
   }, [checkAuth]);
 
   const login = () => {
-    // REMINDER: DO NOT HARDCODE THE URL, OR ADD ANY FALLBACKS OR REDIRECT URLS, THIS BREAKS THE AUTH
-    const redirectUrl = window.location.origin + '/dashboard';
-    window.location.href = `https://auth.emergentagent.com/?redirect=${encodeURIComponent(redirectUrl)}`;
+    const oauthUrl = process.env.REACT_APP_OAUTH_URL;
+    if (!oauthUrl) {
+      console.warn("REACT_APP_OAUTH_URL is not configured.");
+      return;
+    }
+    const redirectUrl = window.location.origin + "/dashboard";
+    window.location.href = `${oauthUrl}?redirect=${encodeURIComponent(redirectUrl)}`;
   };
 
   const logout = async () => {

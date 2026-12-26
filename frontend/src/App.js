@@ -42,16 +42,15 @@ function AppRouter() {
 
 function App() {
   useEffect(() => {
-    // Prevent duplicate script injection
-    if (document.querySelector("#emergent-chat-widget")) return;
+    const widgetUrl = process.env.REACT_APP_WIDGET_URL;
+    const projectKey = process.env.REACT_APP_WIDGET_PROJECT_KEY;
+    if (!widgetUrl || !projectKey) return;
+    if (document.querySelector("#conerai-chat-widget")) return;
 
     const s = document.createElement("script");
-    s.id = "emergent-chat-widget";
-    s.src = "https://rag-chat-widget-1.preview.emergentagent.com/api/widget.js";
-    s.setAttribute(
-      "data-project-key",
-      "ep_ea30e50673834e3d92ef30e398fd1ee4"
-    );
+    s.id = "conerai-chat-widget";
+    s.src = widgetUrl;
+    s.setAttribute("data-project-key", projectKey);
     s.async = true;
 
     document.body.appendChild(s);

@@ -9,7 +9,7 @@ import Footer from '@/components/landing/Footer';
 
 function LandingPage() {
     useEffect(() => {
-        document.title = 'Coner AI - Automate Your Growth Engine';
+        document.title = 'ConerAI - Automate Your Growth Engine';
     }, []);
 
     return (

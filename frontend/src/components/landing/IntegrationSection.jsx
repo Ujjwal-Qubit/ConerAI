@@ -8,7 +8,7 @@ const IntegrationSection = () => {
     const [copied, setCopied] = useState(false);
 
     const codeSnippet = `<script
-  src="https://cdn.coner.ai/api/widget.js"
+  src="https://your-backend-url.com/api/widget.js"
   data-project-key="YOUR_PROJECT_KEY"
   async
 ></script>`;
@@ -54,7 +54,7 @@ const IntegrationSection = () => {
                                 Simple Setup
                             </span>
                             <h2 className="text-5xl md:text-7xl font-black tracking-tighter text-slate-900 mb-6 leading-[0.9]">
-                                Integrate Coner <br /> In <span className="text-primary italic">60 Seconds.</span>
+                                Integrate ConerAI <br /> In <span className="text-primary italic">60 Seconds.</span>
                             </h2>
                             <p className="text-xl text-slate-500 font-medium leading-tight max-w-xl">
                                 No complex API calls. No backend setup. Just one line of code to transform your website into a high-converting machine.
@@ -121,7 +121,7 @@ const IntegrationSection = () => {
                                             <code className="text-white/90">
                                                 <span className="text-purple-400">{"<"}script</span>
                                                 <br />
-                                                {"  "}src=<span className="text-green-400">"https://cdn.coner.ai/api/widget.js"</span>
+                                                {"  "}src=<span className="text-green-400">"https://your-backend-url.com/api/widget.js"</span>
                                                 <br />
                                                 {"  "}data-project-key=<span className="text-green-400">"YOUR_PROJECT_KEY"</span>
                                                 <br />

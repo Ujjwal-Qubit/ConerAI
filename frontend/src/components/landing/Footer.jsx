@@ -9,7 +9,7 @@ const Footer = () => {
                         <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-gradient-to-br from-[#6C63FF] to-[#4F46E5]">
                             <div className="w-4 h-4 bg-white rounded-sm rotate-45"></div>
                         </div>
-                        <span className="text-xl font-bold tracking-tight">Coner.AI</span>
+                        <span className="text-xl font-bold tracking-tight">ConerAI</span>
                     </div>
                     <p className="text-slate-400 max-w-sm mb-6">
                         The intelligent growth engine for modern startups. Deploy AI agents that qualify leads and sync to your CRM in real-time.
@@ -43,7 +43,7 @@ const Footer = () => {
                 </div>
             </div>
             <div className="max-w-7xl mx-auto pt-12 mt-12 border-t border-slate-900 text-center text-slate-500 text-sm">
-                <p>&copy; {new Date().getFullYear()} Coner.AI. All rights reserved.</p>
+                <p>&copy; {new Date().getFullYear()} ConerAI. All rights reserved.</p>
             </div>
         </footer>
     );

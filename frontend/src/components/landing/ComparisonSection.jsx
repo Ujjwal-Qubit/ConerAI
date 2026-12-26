@@ -40,7 +40,7 @@ const ComparisonSection = () => {
                         </ul>
                     </div>
 
-                    {/* Right: Coner AI (Sleek Box) */}
+                    {/* Right: ConerAI (Sleek Box) */}
                     <div className="flex-1">
                         <div className="h-full w-full bg-[#110033] rounded-[40px] p-10 lg:p-14 relative overflow-hidden flex flex-col justify-center border-[6px] border-[#330099]/10 shadow-2xl">
                             {/* Logo/Header */}
@@ -48,7 +48,7 @@ const ComparisonSection = () => {
                                 <div className="w-12 h-12 rounded rounded-2xl flex items-center justify-center shadow-[0_0_30px_rgba(255,255,255,0.2)] bg-gradient-to-br from-[#6C63FF] to-[#4F46E5]">
                                     <div className="w-6 h-6 bg-white rounded-lg rotate-45"></div>
                                 </div>
-                                <span className="text-3xl font-black tracking-tighter text-white font-display">Coner.AI</span>
+                                <span className="text-3xl font-black tracking-tighter text-white font-display">ConerAI</span>
                             </div>
 
                             <ul className="space-y-8">

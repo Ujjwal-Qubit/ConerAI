@@ -28,7 +28,7 @@ const Navbar = () => {
                     <div className="w-10 h-10 rounded-xl flex items-center justify-center shadow-[0_0_20px_rgba(108,99,255,0.3)] bg-gradient-to-br from-[#6C63FF] to-[#4F46E5]">
                         <div className="w-5 h-5 bg-white rounded-md rotate-45"></div>
                     </div>
-                    <span className="text-2xl font-black tracking-tighter text-white font-display">Coner.AI</span>
+                    <span className="text-2xl font-black tracking-tighter text-white font-display">ConerAI</span>
                 </div>
 
                 {/* Desktop Links */}

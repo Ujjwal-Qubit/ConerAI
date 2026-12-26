@@ -5,6 +5,7 @@ if(!script)return;
 var PK=script.getAttribute('data-project-key');
 if(!PK)return;
 var API=new URL(script.src).origin+'/api';
+var HOME_URL=script.getAttribute('data-home-url')||'#';
 /* Memory mode: "session" (default) or "persistent" */
 var MEMORY_MODE=script.getAttribute('data-memory-mode')||'session';
 
@@ -12,7 +13,7 @@ var MEMORY_MODE=script.getAttribute('data-memory-mode')||'session';
 var SID=null,CFG={},MSGS=[],OPEN=false,VOICE=false,SENDING=false,MUTED=false,RECOG=null,IREC=null;
 var VSTATE='idle'; // idle | listening | processing | speaking
 var LAST_FINAL_TXT='',LAST_FINAL_TIME=0,SILENCE_TIMER=null,CURR_UTT=null;
-/* Preview detection: in an iframe = Emergent sandbox/preview, top-level = production embed */
+/* Preview detection: in an iframe = sandbox/preview, top-level = production embed */
 var IS_IFRAME=(window.self!==window.top);
 /* Voice selection */
 var SELECTED_VOICE=null,VOICE_READY=false;
@@ -415,7 +416,7 @@ root.innerHTML=
   '</div>'+
   '<div class="ep-powered-by">'+
     '<div class="ep-powered-logo"><div class="ep-powered-logo-inner"></div></div>'+
-    '<span>Powered by <a href="https://rag-chat-widget-1.preview.emergentagent.com/" target="_blank">Coner.AI</a></span>'+
+    '<span>Powered by <a href="'+HOME_URL+'" target="_blank" rel="noopener noreferrer">ConerAI</a></span>'+
   '</div>'+
 '</div>'+
 
@@ -449,7 +450,7 @@ root.innerHTML=
 /* FAB */
 '<button class="ep-fab" id="ep-fab">'+
   '<div class="ep-fab-logo"><div class="ep-fab-logo-inner"></div></div>'+
-  '<div class="ep-fab-tooltip">Conar is ON-SITE :)</div>'+
+  '<div class="ep-fab-tooltip">ConerAI is ON-SITE :)</div>'+
 '</button>';
 
 document.body.appendChild(root);
@@ -995,14 +996,14 @@ fab.onclick=function(){
   if(VOICE)return;
   OPEN=!OPEN;
   if(OPEN){chat.classList.remove('morphing-out');chat.classList.add('open');fab.innerHTML=SVG_X_16;}
-  else{chat.classList.add('morphing-out');setTimeout(function(){chat.classList.remove('open','morphing-out');},300);fab.innerHTML=SVG_LOGO+'<div class="ep-fab-tooltip">Conar is ON-SITE :)</div>';}
+  else{chat.classList.add('morphing-out');setTimeout(function(){chat.classList.remove('open','morphing-out');},300);fab.innerHTML=SVG_LOGO+'<div class="ep-fab-tooltip">ConerAI is ON-SITE :)</div>';}
 };
 
 /* Close chat header button */
 $('ep-close').onclick=function(){
   OPEN=false;chat.classList.add('morphing-out');
   setTimeout(function(){chat.classList.remove('open','morphing-out');},300);
-  fab.innerHTML=SVG_LOGO+'<div class="ep-fab-tooltip">Conar is ON-SITE :)</div>';
+  fab.innerHTML=SVG_LOGO+'<div class="ep-fab-tooltip">ConerAI is ON-SITE :)</div>';
 };
 
 /* New Chat button */
