@@ -6,7 +6,7 @@
 
 ## Promo Video
 
-[![ConerAI Promo Preview](docs/media/coner-ai-promo-preview.gif)](docs/media/coner-ai-promo.mp4)
+https://github.com/user-attachments/assets/21fcf47d-5696-461d-ba87-9aa36566a072
 
 ---
 
